@@ -6,7 +6,8 @@ const ApplicationContext = createContext();
 export function ApplicationProvider({ children }) {
   const [applications, setApplications] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("applications")) || [];
+      const saved = JSON.parse(localStorage.getItem("applications"));
+      return Array.isArray(saved) ? saved : [];
     } catch {
       return [];
     }
@@ -35,14 +36,16 @@ export function ApplicationProvider({ children }) {
   const updateApplication = (id, data) => {
     setApplications((prev) =>
       prev.map((app) =>
-        app.id === id ? { ...app, ...data } : app
+        String(app.id) === String(id)
+          ? { ...app, ...data }
+          : app
       )
     );
   };
 
   const deleteApplication = (id) => {
     setApplications((prev) =>
-      prev.filter((app) => app.id !== id)
+      prev.filter((app) => String(app.id) !== String(id))
     );
   };
 

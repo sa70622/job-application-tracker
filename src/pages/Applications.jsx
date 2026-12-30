@@ -13,7 +13,6 @@ export default function Applications() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [sort, setSort] = useState("newest");
-
   const [showModal, setShowModal] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
 
@@ -38,10 +37,7 @@ export default function Applications() {
   };
 
   const confirmDelete = () => {
-    if (selectedId) {
-      deleteApplication(selectedId);
-    }
-
+    if (selectedId) deleteApplication(selectedId);
     setShowModal(false);
     setSelectedId(null);
   };
@@ -51,61 +47,77 @@ export default function Applications() {
     setSelectedId(null);
   };
 
+  const inputClass =
+    "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100";
+
   return (
-    <div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-7xl">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
+          <p className="mb-2 text-sm font-semibold text-blue-600">
+            YOUR CAREER WORKSPACE
+          </p>
+          <h1 className="text-3xl font-extrabold text-slate-900">
             Applications
           </h1>
-
-          <p className="mt-2 text-slate-500 dark:text-slate-400">
-            Manage all your job applications.
+          <p className="mt-2 text-slate-500">
+            Manage and track all your job applications.
           </p>
         </div>
 
         <Link
           to="/add-application"
-          className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700"
+          className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-blue-200 transition hover:bg-blue-700"
         >
           + Add Application
         </Link>
       </div>
 
-      <div className="mb-6 grid gap-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800 md:grid-cols-3">
-        <input
-          type="text"
-          placeholder="Search by company..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
-        />
+      <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="mb-4">
+          <h2 className="font-bold text-slate-900">Find Applications</h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Search, filter and sort your applications.
+          </p>
+        </div>
 
-        <select
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
-        >
-          <option value="All">All Status</option>
-          <option value="Applied">Applied</option>
-          <option value="Interview">Interview</option>
-          <option value="Offer">Offer</option>
-          <option value="Rejected">Rejected</option>
-        </select>
+        <div className="grid gap-4 md:grid-cols-3">
+          <input
+            type="text"
+            placeholder="Search by company..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className={inputClass}
+          />
 
-        <select
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
-        >
-          <option value="newest">Newest First</option>
-          <option value="oldest">Oldest First</option>
-        </select>
+          <select
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            className={inputClass}
+          >
+            <option value="All">All Status</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+            className={inputClass}
+          >
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
       </div>
 
-      <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-        Showing {filteredApplications.length} of {applications.length} applications
-      </p>
+      <div className="mb-4 flex items-center justify-between">
+        <p className="text-sm text-slate-500">
+          Showing <span className="font-bold text-slate-900">{filteredApplications.length}</span> of {applications.length} applications
+        </p>
+      </div>
 
       {filteredApplications.length === 0 ? (
         <EmptyState
