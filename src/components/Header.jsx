@@ -1,38 +1,31 @@
 
-import { useState, useEffect } from "react";
 import { useApplications } from "../context/ApplicationContext";
 
 export default function Header() {
   const { user } = useApplications();
 
-  const [darkMode, setDarkMode] = useState(
-    () => localStorage.getItem("theme") === "dark"
-  );
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
-    localStorage.setItem("theme", darkMode ? "dark" : "light");
-  }, [darkMode]);
-
   return (
-    <header className={`flex flex-wrap items-center justify-between gap-4 border-b px-6 py-5 ${
-      darkMode ? "bg-slate-800 text-white" : "bg-white text-slate-800"
-    }`}>
-      <h2 className="text-lg font-semibold">
-        Job Application Tracker
-      </h2>
+    <header className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-5">
+      <div>
+        <h2 className="text-xl font-bold tracking-tight text-slate-900">
+          Job Application Tracker
+        </h2>
+        <p className="mt-1 text-sm text-slate-500">
+          Manage your career journey
+        </p>
+      </div>
 
-      <div className="flex items-center gap-4">
-        <span className="text-sm">
-          Welcome, {user}
-        </span>
+      <div className="flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-700">
+          {user ? user.charAt(0).toUpperCase() : "U"}
+        </div>
 
-        <button
-          onClick={() => setDarkMode(!darkMode)}
-          className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
-        >
-          {darkMode ? "☀️ Light" : "🌙 Dark"}
-        </button>
+        <div>
+          <p className="text-sm font-semibold text-slate-800">
+            {user || "User"}
+          </p>
+          <p className="text-xs text-slate-500">Welcome back</p>
+        </div>
       </div>
     </header>
   );

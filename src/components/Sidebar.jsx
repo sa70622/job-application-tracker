@@ -7,10 +7,10 @@ export default function Sidebar() {
   const navigate = useNavigate();
 
   const links = [
-    { name: "Dashboard", path: "/" },
-    { name: "Applications", path: "/applications" },
-    { name: "Add Application", path: "/add-application" },
-    { name: "Explore Jobs", path: "/explore-jobs" },
+    { name: "Dashboard", path: "/", icon: "▦" },
+    { name: "Applications", path: "/applications", icon: "▤" },
+    { name: "Add Application", path: "/add-application", icon: "+" },
+    { name: "Explore Jobs", path: "/explore-jobs", icon: "⌕" },
   ];
 
   const handleLogout = () => {
@@ -19,10 +19,18 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="w-full bg-slate-900 p-5 text-white md:min-h-screen md:w-64">
-      <h1 className="mb-8 text-2xl font-bold">
-        JobTracker
+    <aside className="w-full border-b border-slate-200 bg-white p-5 md:min-h-screen md:w-64 md:border-b-0 md:border-r">
+      <h1 className="mb-2 text-2xl font-extrabold tracking-tight text-slate-900">
+        Job<span className="text-blue-600">Tracker.</span>
       </h1>
+
+      <p className="mb-9 text-xs text-slate-400">
+        YOUR CAREER WORKSPACE
+      </p>
+
+      <p className="mb-3 px-3 text-xs font-bold uppercase tracking-wider text-slate-400">
+        Menu
+      </p>
 
       <nav className="flex flex-wrap gap-2 md:flex-col">
         {links.map((link) => (
@@ -31,13 +39,14 @@ export default function Sidebar() {
             to={link.path}
             end={link.path === "/"}
             className={({ isActive }) =>
-              `rounded-lg px-4 py-3 transition ${
+              `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
                 isActive
-                  ? "bg-blue-600"
-                  : "text-slate-300 hover:bg-slate-700 hover:text-white"
+                  ? "bg-blue-600 text-white shadow-md shadow-blue-200"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-blue-600"
               }`
             }
           >
+            <span className="text-lg">{link.icon}</span>
             {link.name}
           </NavLink>
         ))}
@@ -45,9 +54,9 @@ export default function Sidebar() {
 
       <button
         onClick={handleLogout}
-        className="mt-6 w-full rounded-lg bg-red-600 px-4 py-3 font-medium text-white hover:bg-red-700"
+        className="mt-8 w-full rounded-xl border border-red-200 px-4 py-3 text-left text-sm font-semibold text-red-600 transition hover:bg-red-50"
       >
-        Logout
+        ↪ Logout
       </button>
     </aside>
   );

@@ -15,7 +15,8 @@ import ExploreJobs from "./pages/ExploreJobs";
 
 function Layout({ children }) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white md:flex">
+    <div className="min-h-screen bg-slate-50 text-slate-900 md:flex">
+
       <Sidebar />
 
       <div className="min-w-0 flex-1">
@@ -25,6 +26,7 @@ function Layout({ children }) {
           {children}
         </main>
       </div>
+
     </div>
   );
 }

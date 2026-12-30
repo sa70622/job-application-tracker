@@ -3,7 +3,7 @@ import { useApplications } from "../context/ApplicationContext";
 import StatCard from "../components/StatCard";
 
 export default function Dashboard() {
-  const { applications } = useApplications();
+  const { applications, user } = useApplications();
 
   const total = applications.length;
 
@@ -38,23 +38,39 @@ export default function Dashboard() {
   );
 
   const stats = [
-    { title: "Total Applications", value: total },
-    { title: "Applied", value: applied },
-    { title: "Interviews", value: interview },
-    { title: "Offers", value: offers },
-    { title: "Rejected", value: rejected },
-    { title: "Response Rate", value: `${responseRate}%` },
+    { title: "Total Applications", value: total, icon: "📁" },
+    { title: "Applied", value: applied, icon: "📨" },
+    { title: "Interviews", value: interview, icon: "🤝" },
+    { title: "Offers", value: offers, icon: "🎉" },
+    { title: "Rejected", value: rejected, icon: "📌" },
+    { title: "Response Rate", value: `${responseRate}%`, icon: "📊" },
   ];
 
   return (
-    <div>
-      <h1 className="mb-2 text-3xl font-bold text-slate-900 dark:text-white">
-        Dashboard
-      </h1>
+    <div className="mx-auto max-w-7xl">
+      <div className="mb-8">
+        <p className="mb-2 text-sm font-semibold text-blue-600">
+          OVERVIEW
+        </p>
 
-      <p className="mb-8 text-slate-500 dark:text-slate-400">
-        Track and manage your job applications.
-      </p>
+        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+          Welcome back, {user}!
+        </h1>
+
+        <p className="mt-2 text-slate-500">
+          Here's what's happening with your job applications.
+        </p>
+      </div>
+
+      <div className="mb-6 flex items-center justify-between">
+        <h2 className="text-xl font-bold text-slate-900">
+          Application Statistics
+        </h2>
+
+        <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
+          All Time
+        </span>
+      </div>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((item) => (
@@ -62,37 +78,50 @@ export default function Dashboard() {
             key={item.title}
             title={item.title}
             value={item.value}
+            icon={item.icon}
           />
         ))}
       </div>
 
-      <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-        <h2 className="mb-5 text-xl font-bold text-slate-900 dark:text-white">
-          Upcoming Interviews
-        </h2>
+      <div className="mt-9 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="mb-6">
+          <h2 className="text-xl font-bold text-slate-900">
+            Upcoming Interviews
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Keep track of your upcoming interview schedules.
+          </p>
+        </div>
 
         {upcomingInterviews.length === 0 ? (
-          <p className="text-slate-500 dark:text-slate-400">
-            No upcoming interviews scheduled.
-          </p>
+          <div className="rounded-xl bg-slate-50 p-8 text-center">
+            <div className="mb-3 text-3xl">📅</div>
+            <h3 className="font-semibold text-slate-700">
+              No upcoming interviews
+            </h3>
+            <p className="mt-1 text-sm text-slate-500">
+              Your scheduled interviews will appear here.
+            </p>
+          </div>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-3">
             {upcomingInterviews.map((app) => (
               <div
                 key={app.id}
-                className="rounded-lg bg-slate-50 p-4 dark:bg-slate-700"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 p-4"
               >
-                <h3 className="font-semibold text-slate-800 dark:text-white">
-                  {app.company}
-                </h3>
+                <div>
+                  <h3 className="font-bold text-slate-800">
+                    {app.company}
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-500">
+                    {app.role}
+                  </p>
+                </div>
 
-                <p className="text-sm text-slate-500 dark:text-slate-300">
-                  {app.role}
-                </p>
-
-                <p className="mt-2 text-sm text-blue-600 dark:text-blue-400">
-                  Interview Date: {app.interviewDate}
-                </p>
+                <span className="rounded-lg bg-blue-100 px-3 py-2 text-sm font-semibold text-blue-700">
+                  {app.interviewDate}
+                </span>
               </div>
             ))}
           </div>

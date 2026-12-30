@@ -1,16 +1,75 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Job Application Tracker
 
-Currently, two official plugins are available:
+A React-based web application to manage and track job applications in one place.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Login and protected routes
+- Dashboard with application statistics
+- Add, edit and delete applications
+- Track application status
+- Search, filter and sort applications
+- Application details and notes timeline
+- Explore live remote job listings
+- Save jobs to the tracker
+- Dark and light mode
+- LocalStorage data persistence
+- Responsive user interface
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies Used
 
-## Expanding the ESLint configuration
+- React.js
+- JavaScript
+- Tailwind CSS
+- React Router DOM
+- Context API
+- LocalStorage
+- Remotive Jobs API
+- Vite
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Component Structure
+
+```text
+src/
+├── components/
+│   ├── ApplicationCard.jsx
+│   ├── ConfirmModal.jsx
+│   ├── EmptyState.jsx
+│   ├── FormField.jsx
+│   ├── Header.jsx
+│   ├── JobCard.jsx
+│   ├── ProtectedRoute.jsx
+│   ├── Sidebar.jsx
+│   ├── StatCard.jsx
+│   └── StatusBadge.jsx
+├── context/
+│   └── ApplicationContext.jsx
+├── hooks/
+│   └── useLocalStorage.js
+├── pages/
+│   ├── Login.jsx
+│   ├── Dashboard.jsx
+│   ├── Applications.jsx
+│   ├── AddApplication.jsx
+│   ├── EditApplication.jsx
+│   ├── ApplicationDetail.jsx
+│   └── ExploreJobs.jsx
+├── App.jsx
+└── main.jsx
+```
+
+## Installation
+
+```bash
+npm install
+npm run dev
+```
+
+## Live Demo
+
+Add your Vercel deployment URL here.
+
+## GitHub Repository
+
+Add your GitHub repository URL here.

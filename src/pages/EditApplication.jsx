@@ -22,16 +22,18 @@ export default function EditApplication() {
     notes: application?.notes || "",
   }));
 
+  const [error, setError] = useState("");
+
   if (!application) {
     return (
-      <div>
-        <p className="mb-4 text-slate-600 dark:text-slate-300">
-          Application not found.
-        </p>
+      <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
+        <h2 className="text-xl font-bold text-slate-900">
+          Application Not Found
+        </h2>
 
         <button
           onClick={() => navigate("/applications")}
-          className="rounded-lg bg-blue-600 px-4 py-2 text-white"
+          className="mt-5 rounded-xl bg-blue-600 px-5 py-3 text-white"
         >
           Back to Applications
         </button>
@@ -44,81 +46,123 @@ export default function EditApplication() {
       ...formData,
       [e.target.name]: e.target.value,
     });
+
+    setError("");
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    updateApplication(id, formData);
+
+    const company = formData.company.trim();
+    const role = formData.role.trim();
+
+    const duplicate = applications.some(
+      (app) =>
+        app.id !== id &&
+        app.company.trim().toLowerCase() === company.toLowerCase() &&
+        app.role.trim().toLowerCase() === role.toLowerCase()
+    );
+
+    if (duplicate) {
+      setError("This company and job role already exist!");
+      return;
+    }
+
+    updateApplication(id, {
+      ...formData,
+      company,
+      role,
+    });
+
     navigate(`/applications/${id}`);
   };
 
   return (
-    <section className="mx-auto max-w-2xl">
-      <h1 className="mb-6 text-2xl font-bold text-slate-900 dark:text-white">
-        Edit Application
-      </h1>
+    <section className="mx-auto max-w-3xl">
+      <div className="mb-8">
+        <p className="mb-2 text-sm font-semibold text-blue-600">
+          APPLICATION MANAGEMENT
+        </p>
+
+        <h1 className="text-3xl font-extrabold text-slate-900">
+          Edit Application
+        </h1>
+
+        <p className="mt-2 text-slate-500">
+          Update your job application information.
+        </p>
+      </div>
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800"
+        className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8"
       >
-        <FormField
-          label="Company Name"
-          name="company"
-          value={formData.company}
-          onChange={handleChange}
-          required
-        />
+        {error && (
+          <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+            {error}
+          </div>
+        )}
 
-        <FormField
-          label="Job Role"
-          name="role"
-          value={formData.role}
-          onChange={handleChange}
-          required
-        />
-
-        <div>
-          <label className="mb-2 block font-medium text-slate-700 dark:text-slate-200">
-            Status
-          </label>
-
-          <select
-            name="status"
-            value={formData.status}
+        <div className="grid gap-5 md:grid-cols-2">
+          <FormField
+            label="Company Name"
+            name="company"
+            value={formData.company}
             onChange={handleChange}
-            className="w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-900 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
-          >
-            <option>Applied</option>
-            <option>Interview</option>
-            <option>Offer</option>
-            <option>Rejected</option>
-          </select>
+            required
+          />
+
+          <FormField
+            label="Job Role"
+            name="role"
+            value={formData.role}
+            onChange={handleChange}
+            required
+          />
+
+          <FormField
+            label="Applied Date"
+            name="appliedDate"
+            type="date"
+            value={formData.appliedDate}
+            onChange={handleChange}
+            required
+          />
+
+          <FormField
+            label="Interview Date"
+            name="interviewDate"
+            type="date"
+            value={formData.interviewDate}
+            onChange={handleChange}
+          />
+
+          <FormField
+            label="Salary Range"
+            name="salary"
+            value={formData.salary}
+            onChange={handleChange}
+            placeholder="e.g. 4-6 LPA"
+          />
+
+          <div>
+            <label className="mb-2 block font-medium text-slate-700">
+              Application Status
+            </label>
+
+            <select
+              name="status"
+              value={formData.status}
+              onChange={handleChange}
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-800 outline-none focus:border-blue-500"
+            >
+              <option value="Applied">Applied</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
         </div>
-
-        <FormField
-          label="Applied Date"
-          name="appliedDate"
-          type="date"
-          value={formData.appliedDate}
-          onChange={handleChange}
-        />
-
-        <FormField
-          label="Interview Date"
-          name="interviewDate"
-          type="date"
-          value={formData.interviewDate}
-          onChange={handleChange}
-        />
-
-        <FormField
-          label="Salary Range"
-          name="salary"
-          value={formData.salary}
-          onChange={handleChange}
-          placeholder="e.g. 3-5 LPA"
-        />
 
         <FormField
           label="Notes"
@@ -126,23 +170,23 @@ export default function EditApplication() {
           type="textarea"
           value={formData.notes}
           onChange={handleChange}
-          rows={4}
+          rows={5}
         />
 
-        <div className="flex flex-wrap gap-3">
-          <button
-            type="submit"
-            className="rounded-lg bg-blue-600 px-5 py-3 text-white hover:bg-blue-700"
-          >
-            Update Application
-          </button>
-
+        <div className="flex justify-end gap-3 border-t border-slate-100 pt-5">
           <button
             type="button"
             onClick={() => navigate(`/applications/${id}`)}
-            className="rounded-lg border border-slate-300 px-5 py-3 text-slate-700 dark:border-slate-600 dark:text-slate-200"
+            className="rounded-xl border border-slate-200 px-5 py-3 font-semibold text-slate-600 hover:bg-slate-50"
           >
             Cancel
+          </button>
+
+          <button
+            type="submit"
+            className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700"
+          >
+            Update Application
           </button>
         </div>
       </form>

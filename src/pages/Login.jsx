@@ -21,36 +21,64 @@ export default function Login() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 p-5 dark:bg-slate-950">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl dark:border-slate-700 dark:bg-slate-800">
-        <h1 className="mb-2 text-3xl font-bold text-slate-900 dark:text-white">
-          JobTracker
-        </h1>
+    <div className="flex min-h-screen items-center justify-center bg-slate-50 p-5">
 
-        <p className="mb-8 text-slate-500 dark:text-slate-400">
-          Track your job applications in one place.
-        </p>
+      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/60">
+
+        <div className="mb-8 text-center">
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 text-3xl text-white shadow-lg shadow-blue-200">
+            💼
+          </div>
+
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+            Job<span className="text-blue-600">Tracker.</span>
+          </h1>
+
+          <p className="mt-2 text-sm text-slate-500">
+            Manage your career journey in one place.
+          </p>
+        </div>
+
+        <div className="mb-6">
+          <h2 className="text-xl font-bold text-slate-900">
+            Welcome Back!
+          </h2>
+
+          <p className="mt-1 text-sm text-slate-500">
+            Enter your name to continue to your dashboard.
+          </p>
+        </div>
 
         <form onSubmit={handleLogin}>
-          <label className="mb-2 block font-medium text-slate-700 dark:text-slate-200">
+          <label
+            htmlFor="name"
+            className="mb-2 block text-sm font-semibold text-slate-700"
+          >
             Your Name
           </label>
 
           <input
+            id="name"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Enter your name"
-            className="mb-5 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+            required
+            className="mb-5 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
           />
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700"
+            className="w-full rounded-xl bg-blue-600 py-3 font-semibold text-white shadow-md shadow-blue-200 transition hover:bg-blue-700"
           >
-            Login to Dashboard
+            Login to Dashboard →
           </button>
         </form>
+
+        <p className="mt-7 text-center text-xs text-slate-400">
+          Your personal job application workspace.
+        </p>
+
       </div>
     </div>
   );

@@ -5,8 +5,10 @@ import { useApplications } from "../context/ApplicationContext";
 import FormField from "../components/FormField";
 
 export default function AddApplication() {
-  const { addApplication } = useApplications();
+  const { addApplication, applications } = useApplications();
   const navigate = useNavigate();
+
+  const [error, setError] = useState("");
 
   const [formData, setFormData] = useState({
     company: "",
@@ -19,77 +21,86 @@ export default function AddApplication() {
   });
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
 
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setError("");
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const newApplication = {
+    const company = formData.company.trim();
+    const role = formData.role.trim();
+
+    const alreadyExists = applications.some(
+      (app) =>
+        app.company.trim().toLowerCase() === company.toLowerCase() &&
+        app.role.trim().toLowerCase() === role.toLowerCase()
+    );
+
+    if (alreadyExists) {
+      setError("This company and job role are already added!");
+      return;
+    }
+
+    addApplication({
       ...formData,
+      company,
+      role,
       id: crypto.randomUUID(),
       notesTimeline: [],
-    };
+    });
 
-    addApplication(newApplication);
     navigate("/applications");
   };
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <h1 className="mb-2 text-3xl font-bold text-slate-900 dark:text-white">
-        Add Application
-      </h1>
+    <section className="mx-auto max-w-3xl">
+      <div className="mb-8">
+        <p className="mb-2 text-sm font-semibold text-blue-600">
+          APPLICATION MANAGEMENT
+        </p>
 
-      <p className="mb-8 text-slate-500 dark:text-slate-400">
-        Enter the details of your job application.
-      </p>
+        <h1 className="text-3xl font-extrabold text-slate-900">
+          Add New Application
+        </h1>
+
+        <p className="mt-2 text-slate-500">
+          Keep your job search organized by adding a new application.
+        </p>
+      </div>
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800"
+        className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8"
       >
-        <FormField
-          label="Company Name"
-          name="company"
-          value={formData.company}
-          onChange={handleChange}
-          placeholder="Enter company name"
-          required
-        />
-
-        <FormField
-          label="Job Role"
-          name="role"
-          value={formData.role}
-          onChange={handleChange}
-          placeholder="Frontend Developer"
-          required
-        />
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label className="mb-2 block font-medium text-slate-700 dark:text-slate-200">
-              Status
-            </label>
-
-            <select
-              name="status"
-              value={formData.status}
-              onChange={handleChange}
-              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
-            >
-              <option>Applied</option>
-              <option>Interview</option>
-              <option>Offer</option>
-              <option>Rejected</option>
-            </select>
+        {error && (
+          <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
+            {error}
           </div>
+        )}
+
+        <div className="grid gap-5 md:grid-cols-2">
+          <FormField
+            label="Company Name"
+            name="company"
+            value={formData.company}
+            onChange={handleChange}
+            placeholder="e.g. Google"
+            required
+          />
+
+          <FormField
+            label="Job Role"
+            name="role"
+            value={formData.role}
+            onChange={handleChange}
+            placeholder="e.g. React Developer"
+            required
+          />
 
           <FormField
             label="Applied Date"
@@ -99,23 +110,41 @@ export default function AddApplication() {
             onChange={handleChange}
             required
           />
+
+          <FormField
+            label="Interview Date (Optional)"
+            name="interviewDate"
+            type="date"
+            value={formData.interviewDate}
+            onChange={handleChange}
+          />
+
+          <FormField
+            label="Salary Range"
+            name="salary"
+            value={formData.salary}
+            onChange={handleChange}
+            placeholder="e.g. 4-6 LPA"
+          />
+
+          <div>
+            <label className="mb-2 block font-medium text-slate-700">
+              Application Status
+            </label>
+
+            <select
+              name="status"
+              value={formData.status}
+              onChange={handleChange}
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-800 outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+            >
+              <option value="Applied">Applied</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
         </div>
-
-        <FormField
-          label="Interview Date"
-          name="interviewDate"
-          type="date"
-          value={formData.interviewDate}
-          onChange={handleChange}
-        />
-
-        <FormField
-          label="Salary Range"
-          name="salary"
-          value={formData.salary}
-          onChange={handleChange}
-          placeholder="e.g. 3 LPA - 5 LPA"
-        />
 
         <FormField
           label="Notes"
@@ -123,27 +152,27 @@ export default function AddApplication() {
           type="textarea"
           value={formData.notes}
           onChange={handleChange}
-          placeholder="Add application notes..."
-          rows={4}
+          placeholder="Write some details about this application..."
+          rows={5}
         />
 
-        <div className="flex flex-wrap gap-3">
-          <button
-            type="submit"
-            className="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700"
-          >
-            Save Application
-          </button>
-
+        <div className="flex flex-wrap justify-end gap-3 border-t border-slate-100 pt-5">
           <button
             type="button"
             onClick={() => navigate("/applications")}
-            className="rounded-lg border border-slate-300 px-6 py-3 text-slate-700 dark:border-slate-600 dark:text-white"
+            className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
           >
             Cancel
           </button>
+
+          <button
+            type="submit"
+            className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700"
+          >
+            Save Application
+          </button>
         </div>
       </form>
-    </div>
+    </section>
   );
 }

@@ -10,16 +10,21 @@ export default function FormField({
   rows = 4,
 }) {
   const fieldClass =
-    "w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-900 outline-none focus:border-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white";
+    "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100";
 
   return (
-    <div>
-      <label className="mb-2 block font-medium text-slate-700 dark:text-slate-200">
+    <div className="w-full">
+      <label
+        htmlFor={name}
+        className="mb-2 block text-sm font-semibold text-slate-700"
+      >
         {label}
+        {required && <span className="ml-1 text-red-500">*</span>}
       </label>
 
       {type === "textarea" ? (
         <textarea
+          id={name}
           name={name}
           value={value}
           onChange={onChange}
@@ -30,6 +35,7 @@ export default function FormField({
         />
       ) : (
         <input
+          id={name}
           type={type}
           name={name}
           value={value}

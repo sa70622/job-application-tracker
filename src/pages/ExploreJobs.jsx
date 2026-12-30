@@ -7,6 +7,8 @@ export default function ExploreJobs() {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [saveMessage, setSaveMessage] = useState("");
+  const [messageType, setMessageType] = useState("success");
 
   const { addApplication, applications } = useApplications();
 
@@ -48,12 +50,15 @@ export default function ExploreJobs() {
   const handleSave = (job) => {
     const alreadySaved = applications.some(
       (app) =>
-        app.company === job.company_name &&
-        app.role === job.title
+        app.company?.trim().toLowerCase() ===
+          job.company_name?.trim().toLowerCase() &&
+        app.role?.trim().toLowerCase() ===
+          job.title?.trim().toLowerCase()
     );
 
     if (alreadySaved) {
-      alert("Ye job pehle se tracker mein hai.");
+      setMessageType("error");
+      setSaveMessage("This job is already saved!");
       return;
     }
 
@@ -68,34 +73,40 @@ export default function ExploreJobs() {
       notesTimeline: [],
     });
 
-    alert("Job tracker mein save ho gayi!");
+    setMessageType("success");
+    setSaveMessage("Job successfully saved to tracker!");
   };
 
   if (loading) {
     return (
-      <section>
-        <h1 className="mb-2 text-2xl font-bold text-slate-900 dark:text-white">
-          Explore Remote Jobs
-        </h1>
-
-        <p className="mb-6 text-slate-500 dark:text-slate-400">
-          Loading available opportunities...
-        </p>
+      <section className="mx-auto max-w-7xl">
+        <div className="mb-8">
+          <p className="mb-2 text-sm font-semibold text-blue-600">
+            OPPORTUNITIES
+          </p>
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+            Explore Remote Jobs
+          </h1>
+          <p className="mt-2 text-slate-500">
+            Loading available opportunities...
+          </p>
+        </div>
 
         <div className="grid gap-5 md:grid-cols-2">
           {Array.from({ length: 6 }).map((_, index) => (
             <div
               key={index}
-              className="animate-pulse rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800"
+              className="animate-pulse rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <div className="mb-4 h-6 w-3/4 rounded bg-slate-200 dark:bg-slate-600" />
-              <div className="mb-3 h-4 w-1/2 rounded bg-slate-200 dark:bg-slate-600" />
-              <div className="mb-3 h-4 w-2/3 rounded bg-slate-200 dark:bg-slate-600" />
-              <div className="mb-6 h-4 w-1/3 rounded bg-slate-200 dark:bg-slate-600" />
+              <div className="mb-4 h-12 w-12 rounded-xl bg-slate-200" />
+              <div className="mb-4 h-5 w-3/4 rounded bg-slate-200" />
+              <div className="mb-3 h-4 w-1/2 rounded bg-slate-200" />
+              <div className="mb-3 h-4 w-2/3 rounded bg-slate-200" />
+              <div className="mb-6 h-4 w-1/3 rounded bg-slate-200" />
 
               <div className="flex gap-3">
-                <div className="h-10 w-32 rounded-lg bg-slate-200 dark:bg-slate-600" />
-                <div className="h-10 w-24 rounded-lg bg-slate-200 dark:bg-slate-600" />
+                <div className="h-10 w-32 rounded-lg bg-slate-200" />
+                <div className="h-10 w-24 rounded-lg bg-slate-200" />
               </div>
             </div>
           ))}
@@ -106,33 +117,81 @@ export default function ExploreJobs() {
 
   if (error) {
     return (
-      <div>
-        <p className="mb-3 text-red-600 dark:text-red-400">{error}</p>
+      <section className="rounded-2xl border border-red-200 bg-white p-8 text-center">
+        <div className="mb-3 text-4xl">⚠️</div>
+        <h2 className="text-xl font-bold text-slate-900">
+          Unable to load jobs
+        </h2>
+        <p className="mt-2 text-sm text-red-600">{error}</p>
 
         <button
           onClick={() => window.location.reload()}
-          className="rounded-lg bg-blue-600 px-4 py-2 text-white"
+          className="mt-5 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700"
         >
-          Retry
+          Try Again
         </button>
-      </div>
+      </section>
     );
   }
 
   return (
-    <section>
-      <h1 className="mb-2 text-2xl font-bold text-slate-900 dark:text-white">
-        Explore Remote Jobs
-      </h1>
+    <section className="mx-auto max-w-7xl">
+      <div className="mb-8">
+        <p className="mb-2 text-sm font-semibold text-blue-600">
+          OPPORTUNITIES
+        </p>
 
-      <p className="mb-6 text-slate-500 dark:text-slate-400">
-        Find remote software development opportunities.
-      </p>
+        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+          Explore Remote Jobs
+        </h1>
+
+        <p className="mt-2 text-slate-500">
+          Find remote software development opportunities.
+        </p>
+      </div>
+
+      {saveMessage && (
+        <div
+          className={`mb-6 flex items-center justify-between rounded-xl border p-4 ${
+            messageType === "success"
+              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+              : "border-red-200 bg-red-50 text-red-700"
+          }`}
+          role="status"
+        >
+          <span className="text-sm font-semibold">
+            {messageType === "success" ? "✓ " : "⚠ "}
+            {saveMessage}
+          </span>
+
+          <button
+            onClick={() => setSaveMessage("")}
+            className="ml-3 font-bold"
+            aria-label="Close notification"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-bold text-slate-800">
+          Available Opportunities
+        </h2>
+
+        <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-600">
+          {jobs.length} Jobs Found
+        </span>
+      </div>
 
       {jobs.length === 0 ? (
-        <p className="text-slate-600 dark:text-slate-300">
-          No jobs found.
-        </p>
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+          <div className="mb-3 text-4xl">🔍</div>
+          <h2 className="font-bold text-slate-800">No jobs found</h2>
+          <p className="mt-2 text-sm text-slate-500">
+            Please check again later for new opportunities.
+          </p>
+        </div>
       ) : (
         <div className="grid gap-5 md:grid-cols-2">
           {jobs.map((job) => (
