@@ -17,8 +17,10 @@ export default function Applications() {
   const [selectedId, setSelectedId] = useState(null);
 
   const filteredApplications = applications
-    .filter((app) =>
-      app.company.toLowerCase().includes(search.toLowerCase())
+    .filter(
+      (app) =>
+        app.company.toLowerCase().includes(search.toLowerCase()) ||
+        app.role.toLowerCase().includes(search.toLowerCase())
     )
     .filter((app) => filter === "All" || app.status === filter)
     .sort((a, b) =>
@@ -77,14 +79,14 @@ export default function Applications() {
         <div className="mb-4">
           <h2 className="font-bold text-slate-900">Find Applications</h2>
           <p className="mt-1 text-sm text-slate-500">
-            Search, filter and sort your applications.
+            Search by company or job role, filter and sort your applications.
           </p>
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
           <input
             type="text"
-            placeholder="Search by company..."
+            placeholder="Search by company or job role..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className={inputClass}
@@ -115,7 +117,11 @@ export default function Applications() {
 
       <div className="mb-4 flex items-center justify-between">
         <p className="text-sm text-slate-500">
-          Showing <span className="font-bold text-slate-900">{filteredApplications.length}</span> of {applications.length} applications
+          Showing{" "}
+          <span className="font-bold text-slate-900">
+            {filteredApplications.length}
+          </span>{" "}
+          of {applications.length} applications
         </p>
       </div>
 
