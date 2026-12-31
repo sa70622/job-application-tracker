@@ -66,8 +66,7 @@ npm run dev
 
 ## Live Demo
 
-Coming soon – Vercel deployment.
-
+https://job-application-tracker-swart-one.vercel.app/
 ## GitHub Repository
 
 https://github.com/sa70622/job-application-tracker
