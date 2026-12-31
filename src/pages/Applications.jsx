@@ -15,7 +15,7 @@ export default function Applications() {
   const [sort, setSort] = useState("newest");
   const [showModal, setShowModal] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
-
+   const searchTerm = search.trim().toLowerCase();
   const filteredApplications = applications
     .filter(
       (app) =>
