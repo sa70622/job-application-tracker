@@ -63,6 +63,9 @@ src/
 npm install
 npm run dev
 ```
+## Screenshots
+
+![Dashboard Screenshot](screenshots/dashboard.png)
 
 ## Live Demo
 
