@@ -20,6 +20,8 @@ export default function AddApplication() {
     notes: "",
   });
 
+  const today = new Date().toISOString().split("T")[0];
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -34,6 +36,34 @@ export default function AddApplication() {
 
     const company = formData.company.trim();
     const role = formData.role.trim();
+
+    if (!company || !role) {
+      setError("Company name and job role are required!");
+      return;
+    }
+
+    if (formData.appliedDate > today) {
+      setError("Applied date cannot be in the future!");
+      return;
+    }
+
+    if (
+      formData.interviewDate &&
+      formData.interviewDate < formData.appliedDate
+    ) {
+      setError("Interview date cannot be before applied date!");
+      return;
+    }
+
+    if (
+      formData.salary.trim() &&
+      !/^[0-9]+(\s*-\s*[0-9]+)?\s*(LPA|lpa|K|k)?$/.test(
+        formData.salary.trim()
+      )
+    ) {
+      setError("Enter a valid salary, e.g. 4-6 LPA or 50000!");
+      return;
+    }
 
     const alreadyExists = applications.some(
       (app) =>
@@ -50,6 +80,7 @@ export default function AddApplication() {
       ...formData,
       company,
       role,
+      salary: formData.salary.trim(),
       id: crypto.randomUUID(),
       notesTimeline: [],
     });
