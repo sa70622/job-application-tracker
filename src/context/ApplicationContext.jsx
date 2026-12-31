@@ -1,33 +1,18 @@
 
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext } from "react";
+import useLocalStorage from "../hooks/useLocalStorage";
 
 const ApplicationContext = createContext();
 
 export function ApplicationProvider({ children }) {
-  const [applications, setApplications] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem("applications"));
-      return Array.isArray(saved) ? saved : [];
-    } catch {
-      return [];
-    }
-  });
+  // Applications data LocalStorage mein automatically save hoga
+  const [applications, setApplications] = useLocalStorage(
+    "applications",
+    []
+  );
 
-  const [user, setUser] = useState(() => {
-    return localStorage.getItem("trackerUser") || "";
-  });
-
-  useEffect(() => {
-    localStorage.setItem("applications", JSON.stringify(applications));
-  }, [applications]);
-
-  useEffect(() => {
-    if (user) {
-      localStorage.setItem("trackerUser", user);
-    } else {
-      localStorage.removeItem("trackerUser");
-    }
-  }, [user]);
+  // Login user bhi LocalStorage mein save hoga
+  const [user, setUser] = useLocalStorage("trackerUser", "");
 
   const addApplication = (data) => {
     setApplications((prev) => [...prev, data]);
