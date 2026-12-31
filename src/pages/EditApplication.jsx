@@ -10,7 +10,9 @@ export default function EditApplication() {
 
   const { applications, updateApplication } = useApplications();
 
-  const application = applications.find((app) => app.id === id);
+  const application = applications.find(
+    (app) => String(app.id) === String(id)
+  );
 
   const [formData, setFormData] = useState(() => ({
     company: application?.company || "",
@@ -23,6 +25,8 @@ export default function EditApplication() {
   }));
 
   const [error, setError] = useState("");
+
+  const today = new Date().toISOString().split("T")[0];
 
   if (!application) {
     return (
@@ -56,9 +60,37 @@ export default function EditApplication() {
     const company = formData.company.trim();
     const role = formData.role.trim();
 
+    if (!company || !role) {
+      setError("Company name and job role are required!");
+      return;
+    }
+
+    if (formData.appliedDate > today) {
+      setError("Applied date cannot be in the future!");
+      return;
+    }
+
+    if (
+      formData.interviewDate &&
+      formData.interviewDate < formData.appliedDate
+    ) {
+      setError("Interview date cannot be before applied date!");
+      return;
+    }
+
+    if (
+      formData.salary.trim() &&
+      !/^[0-9]+(\s*-\s*[0-9]+)?\s*(LPA|lpa|K|k)?$/.test(
+        formData.salary.trim()
+      )
+    ) {
+      setError("Enter a valid salary, e.g. 4-6 LPA or 50000!");
+      return;
+    }
+
     const duplicate = applications.some(
       (app) =>
-        app.id !== id &&
+        String(app.id) !== String(id) &&
         app.company.trim().toLowerCase() === company.toLowerCase() &&
         app.role.trim().toLowerCase() === role.toLowerCase()
     );
@@ -72,6 +104,7 @@ export default function EditApplication() {
       ...formData,
       company,
       role,
+      salary: formData.salary.trim(),
     });
 
     navigate(`/applications/${id}`);
