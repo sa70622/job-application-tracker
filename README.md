@@ -1,4 +1,3 @@
-
 # Job Application Tracker
 
 A React-based web application to manage and track job applications in one place.
@@ -8,12 +7,11 @@ A React-based web application to manage and track job applications in one place.
 - Login and protected routes
 - Dashboard with application statistics
 - Add, edit and delete applications
-- Track application status
+- Track application status (Applied, Interview, Offer, Rejected)
 - Search, filter and sort applications
 - Application details and notes timeline
 - Explore live remote job listings
 - Save jobs to the tracker
-- Dark and light mode
 - LocalStorage data persistence
 - Responsive user interface
 
@@ -68,8 +66,8 @@ npm run dev
 
 ## Live Demo
 
-Add your Vercel deployment URL here.
+Coming soon – Vercel deployment.
 
 ## GitHub Repository
 
-Add your GitHub repository URL here.
+https://github.com/sa70622/job-application-tracker
